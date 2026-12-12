@@ -1,0 +1,46 @@
+# CUPPS.LOG: James's blog, served at https://jamesccupps.github.io/blog/
+# GitHub Pages builds this with Jekyll on every push to main. README.md says how to post.
+
+title: CUPPS.LOG
+tagline: Blog
+description: >-
+  Posts by James Cupps on building automation, HVAC, networks, home automation,
+  and open-source tools.
+author: James Cupps
+home_url: https://jamesccupps.github.io/
+
+url: https://jamesccupps.github.io
+baseurl: /blog
+
+# Where the "write a post" page sends you to (github.com's own editor).
+repo: jamesccupps/blog
+branch: main
+
+# Dates on posts, and when a post counts as "today" (a post dated in the future isn't published).
+timezone: America/New_York
+
+# Post addresses: /blog/my-post-title/
+permalink: /:title/
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - tools/
+  - _preview/

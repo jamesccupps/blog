@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<section class="intro">
+    <p class="prompt">C:\CUPPS&gt; TYPE BLOG.LOG</p>
+    <p class="lede">{{ site.description }}</p>
+</section>
+
+{%- if site.posts.size == 0 %}
+<p class="empty">0 post(s). Nothing here yet.</p>
+{%- else %}
+{%- assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+{%- for year in by_year %}
+<section class="year">
+    <h2 class="year-label">{{ year.name }}</h2>
+    <ol class="post-list">
+        {%- for post in year.items %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d" }}</time>
+            <div>
+                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                <p>{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | truncate: 200 }}</p>
+            </div>
+        </li>
+        {%- endfor %}
+    </ol>
+</section>
+{%- endfor %}
+{%- endif %}

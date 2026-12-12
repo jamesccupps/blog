@@ -1,0 +1,33 @@
+---
+layout: default
+title: Tags
+description: Every post on CUPPS.LOG, James Cupps's blog, grouped by tag.
+permalink: /tags/
+---
+<section class="intro">
+    <p class="prompt">C:\CUPPS&gt; DIR /S TAGS</p>
+</section>
+
+{%- assign tags = site.tags | sort %}
+{%- if tags.size == 0 %}
+<p class="empty">No tags yet. Add <code>tags: [hvac, networking]</code> to a post and they show up here.</p>
+{%- else %}
+<p class="tag-cloud">
+    {%- for tag in tags %}
+    <a href="#{{ tag[0] | slugify }}">#{{ tag[0] }} <span>{{ tag[1].size }}</span></a>
+    {%- endfor %}
+</p>
+{%- for tag in tags %}
+<section class="year" id="{{ tag[0] | slugify }}">
+    <h2 class="year-label">#{{ tag[0] }}</h2>
+    <ol class="post-list">
+        {%- for post in tag[1] %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <div><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3></div>
+        </li>
+        {%- endfor %}
+    </ol>
+</section>
+{%- endfor %}
+{%- endif %}

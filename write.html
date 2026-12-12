@@ -1,0 +1,130 @@
+---
+layout: default
+title: Write a post
+robots: noindex
+sitemap: false
+permalink: /write/
+---
+<section class="intro">
+    <p class="prompt">C:\CUPPS&gt; EDIT NEW.POST</p>
+    <p class="lede">Give it a title and GitHub's editor opens with the post already started. Write it, press
+        <b>Commit changes</b>, and it's on the blog about a minute later.</p>
+</section>
+
+<form id="new-post" class="form" autocomplete="off">
+    <label for="title">Title</label>
+    <input type="text" id="title" required maxlength="120" placeholder="What's it about?">
+
+    <label for="desc">One-line summary <span class="opt">(optional)</span></label>
+    <input type="text" id="desc" maxlength="160" placeholder="Shown in search results and link previews">
+    <p class="hint"><span id="desc-count">0</span>/160. Left empty, the post's first paragraph is used.</p>
+
+    <label for="tags">Tags <span class="opt">(optional)</span></label>
+    <input type="text" id="tags" placeholder="hvac, networking, home">
+    <p class="hint">Separate them with commas.</p>
+
+    <label class="check"><input type="checkbox" id="draft"><span>Hidden draft: saved on GitHub but not shown on the
+        blog until you delete its <code>published: false</code> line.</span></label>
+
+    <button class="btn" type="submit">Open the editor on GitHub &rarr;</button>
+    <p class="hint">Saves as <code id="fname">_posts/{{ site.time | date: "%Y-%m-%d" }}-title.md</code>, in the
+        <a href="https://github.com/{{ site.repo }}">{{ site.repo }}</a> repository. You need to be signed in to GitHub.</p>
+</form>
+
+<div class="card">
+    <h2>Writing in Markdown</h2>
+    <details>
+        <summary>Show the cheat sheet</summary>
+<pre>A blank line starts a new paragraph.
+
+## A heading        ### A smaller heading
+
+**bold**   *italic*   `code`   ~~struck out~~
+[link text](https://example.com)
+
+- a list item
+- another
+1. a numbered item
+
+&gt; a quote
+
+![what the picture shows](/blog/assets/img/file-name.jpg)
+
+```python
+print("a code block")
+```</pre>
+    </details>
+    <h2>Pictures, edits, and checking it's live</h2>
+    <ul>
+        <li><a href="https://github.com/{{ site.repo }}/upload/{{ site.branch }}/assets/img">Upload a picture</a>,
+            then put <code>![what it shows](/blog/assets/img/file-name.jpg)</code> in a post.</li>
+        <li><a href="https://github.com/{{ site.repo }}/tree/{{ site.branch }}/_posts">All post files</a>: open one,
+            then the pencil to edit it or the <b>&middot;&middot;&middot;</b> menu to delete it.</li>
+        <li><a href="https://github.com/{{ site.repo }}/actions">Is it live yet?</a> A green check on the newest
+            run means yes.</li>
+    </ul>
+</div>
+
+{%- if site.posts.size > 0 %}
+<section class="year">
+    <h2 class="year-label">Edit a post</h2>
+    <ol class="post-list">
+        {%- for post in site.posts limit: 25 %}
+        <li>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+            <div><h3><a href="https://github.com/{{ site.repo }}/edit/{{ site.branch }}/{{ post.path }}">{{ post.title }}</a></h3></div>
+        </li>
+        {%- endfor %}
+    </ol>
+</section>
+{%- endif %}
+
+<script>
+(function () {
+    var REPO = {{ site.repo | jsonify }}, BRANCH = {{ site.branch | jsonify }};
+    var form = document.getElementById("new-post");
+    var title = document.getElementById("title"), desc = document.getElementById("desc");
+    var tags = document.getElementById("tags"), draft = document.getElementById("draft");
+    var fname = document.getElementById("fname"), count = document.getElementById("desc-count");
+
+    function pad(n) { return (n < 10 ? "0" : "") + n; }
+    function today(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+    function stamp(d) {
+        var off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-";
+        off = Math.abs(off);
+        return today(d) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":00 " +
+            sign + pad(Math.floor(off / 60)) + pad(off % 60);
+    }
+    function slugify(s) {
+        var slug = s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
+            .replace(/['\u2019]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+        if (slug.length > 60) slug = slug.slice(0, 60).replace(/-[^-]*$/, "");
+        return slug || "post";
+    }
+    function fileName() { return today(new Date()) + "-" + slugify(title.value) + ".md"; }
+
+    function update() {
+        fname.textContent = "_posts/" + (title.value.trim() ? fileName() : today(new Date()) + "-title.md");
+        count.textContent = desc.value.length;
+    }
+    title.addEventListener("input", update);
+    desc.addEventListener("input", update);
+    update();
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var t = title.value.trim();
+        if (!t) { title.focus(); return; }
+        var lines = ["---", "title: " + JSON.stringify(t), "date: " + stamp(new Date())];
+        if (desc.value.trim()) lines.push("description: " + JSON.stringify(desc.value.trim()));
+        var tagList = tags.value.split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+        if (tagList.length) lines.push("tags: " + JSON.stringify(tagList));
+        if (draft.checked) lines.push("published: false");
+        lines.push("---", "", "Start writing here.", "");
+        var url = "https://github.com/" + REPO + "/new/" + BRANCH + "/_posts" +
+            "?filename=" + encodeURIComponent(fileName()) +
+            "&value=" + encodeURIComponent(lines.join("\n"));
+        window.location.href = url;
+    });
+})();
+</script>

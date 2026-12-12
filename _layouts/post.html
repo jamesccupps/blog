@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{%- assign words = content | number_of_words -%}
+{%- assign minutes = words | plus: 110 | divided_by: 220 -%}
+{%- if minutes < 1 -%}{%- assign minutes = 1 -%}{%- endif -%}
+<article class="post">
+    <header class="post-head">
+        <p class="meta">
+            <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+            <span aria-hidden="true">·</span> {{ minutes }} min read
+            {%- if page.updated %}
+            <span aria-hidden="true">·</span> updated <time datetime="{{ page.updated | date_to_xmlschema }}">{{ page.updated | date: "%B %-d, %Y" }}</time>
+            {%- endif %}
+        </p>
+        <h1>{{ page.title }}</h1>
+        {%- if page.tags.size > 0 %}
+        <ul class="tags" aria-label="Tags">
+            {%- for tag in page.tags %}
+            <li><a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">#{{ tag }}</a></li>
+            {%- endfor %}
+        </ul>
+        {%- endif %}
+    </header>
+
+    <div class="prose">
+{{ content }}
+    </div>
+</article>
+
+{%- if page.previous or page.next %}
+<nav class="post-nav" aria-label="More posts">
+    {%- if page.previous %}
+    <a class="older" href="{{ page.previous.url | relative_url }}"><span>&larr; Older</span>{{ page.previous.title }}</a>
+    {%- else %}<span></span>{%- endif %}
+    {%- if page.next %}
+    <a class="newer" href="{{ page.next.url | relative_url }}"><span>Newer &rarr;</span>{{ page.next.title }}</a>
+    {%- endif %}
+</nav>
+{%- endif %}
+<p class="back"><a href="{{ '/' | relative_url }}">&larr; All posts</a></p>

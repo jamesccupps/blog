@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head">
+        <div class="wrap">
+            <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}<span class="cursor" aria-hidden="true">_</span></a>
+            <nav aria-label="Site">
+                <a href="{{ site.home_url }}">Home</a>
+                <a href="{{ '/tags/' | relative_url }}">Tags</a>
+                <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" class="wrap">
+{{ content }}
+    </main>
+
+    <footer class="site-foot">
+        <div class="wrap">
+            <span>&copy; {{ site.time | date: "%Y" }} <a href="{{ site.home_url }}">{{ site.author }}</a></span>
+            <span><a href="https://github.com/jamesccupps">GitHub</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></span>
+        </div>
+    </footer>
+{%- if jekyll.environment == "production" %}
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f6ece1ad4b974c3dab36135a09e60ca4"}'></script><!-- End Cloudflare Web Analytics -->
+{%- endif %}
+</body>
+</html>
