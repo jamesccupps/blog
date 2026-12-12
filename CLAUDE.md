@@ -3,7 +3,7 @@
 James's blog, served by GitHub Pages at https://jamesccupps.github.io/blog/ from this repository
 (`jamesccupps/blog`, `main`, "deploy from a branch": GitHub builds it with Jekyll 3.10 / the `github-pages` gem,
 so only the plugins that gem allows work; no Actions workflow of our own). README.md is the user's guide to posting;
-keep it current. Created 2026-12-11.
+keep it current. Created and published 2026-12-11 (public repository, Pages source: `main`, `/ (root)`).
 
 ## Rules
 
