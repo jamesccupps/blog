@@ -134,11 +134,11 @@ That final bug—along with the $$8.7\sigma$$ A/A diagnosis and the single-align
 
 ---
 
-## Reproducing & Extending the Lab
+## Verification & Open Follow-Ups
 
-Every load-bearing classical and real-corpus claim in this lab is re-derived from scratch (without reading cached `.json` files) by running `py -P factor_lab_verify.py` (24/24 checks, including mandatory planted-flaw positive controls so a silent "always clean" detector cannot pass). Two lightweight checks remain open for anyone picking up the repository:
+The lab's code is not public, but it checks itself: a single verification script re-derives every load-bearing classical and real-corpus claim from scratch (without reading cached `.json` files) and passes 24/24 checks, including mandatory planted-flaw positive controls so a silent "always clean" detector cannot pass. Two lightweight checks remain open:
 
-1. Run two **distinct valid ciphertexts** (`V_A` vs. `V_B`) through the calibrated v3 single-buffer ML-KEM harness (`factor_lab_mlkemcyc3.py`, where swapping in a second distinct valid ciphertext is a one-line change).
-2. Add **2-byte adjacent hint swaps** to `factor_lab_mldsamall.py` to test FIPS 204's strict ascending index rule alongside unused zero-slots.
+1. Run two **distinct valid ciphertexts** (`V_A` vs. `V_B`) through the calibrated v3 single-buffer ML-KEM harness; swapping in a second distinct valid ciphertext is a one-line change.
+2. Add **2-byte adjacent hint swaps** to the ML-DSA malleability test, to check FIPS 204's strict ascending index rule alongside the unused zero-slots.
 
 The overarching takeaway after 97 experiments is simple: in both cryptography and empirical computing, the hardest part isn't generating clever ideas—it's refusing to believe your own first green table until you've built a control sharp enough to break it.
