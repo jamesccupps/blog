@@ -22,6 +22,18 @@ keep it current. Created and published 2026-12-11 (public repository, Pages sour
   `<title>` 60 characters or less (the " · CUPPS.LOG" suffix drops off a long title), description 160 or less,
   canonical, `og:*` with a sized image (the hub's `/og.png` by default), theme-color, JSON-LD (`Blog` or
   `BlogPosting`). Pages with `robots:` set get no canonical and no JSON-LD.
+  Front matter it reads besides title/description/tags: `subtitle` (shown under the h1; link cards and
+  `alternativeHeadline` get it), `image` written as `/blog/assets/img/x.png` plus `image_width`, `image_height`,
+  `image_alt` (sized `og:image` and an `ImageObject`), `updated`, `robots`.
+- Math: `math: true` loads KaTeX 0.19.1 from `assets/katex/` (self-hosted, MIT, woff2 fonts only: the CSS's woff/ttf
+  entries were stripped; the npm tarball's sha512 matched the registry). Posts write `$$…$$`; kramdown (math engine
+  mathjax, the default) emits `\(…\)` inline and `\[…\]` for a `$$…$$` paragraph of its own, and auto-render in
+  `head.html` draws only those two delimiters. A single `$` is plain text to kramdown, so a pasted article with `$…$`
+  needs converting (the first post was: 114 inline + 2 display, words checked unchanged).
+- Link-preview cards: `tools/og-card.html` (1200 × 630, the hub's og.png style), rendered with headless Chrome
+  (`--headless=new --window-size=1200,630 --screenshot=… --user-data-dir=<scratch>`) into `assets/img/`.
+- `.github/workflows/indexnow.yml` pings IndexNow after each Pages build (`page_build`) with every `<loc>` of the
+  live blog sitemap, using the hub's root key (a root key covers `/blog/`). A failed ping is only a warning.
 - `jekyll-feed` makes `/blog/feed.xml`; `jekyll-sitemap` makes `/blog/sitemap.xml` (its `/blog/robots.txt` is
   harmless; crawlers only read the root one).
 - The Cloudflare Web Analytics beacon (the hub's token) is in `_layouts/default.html`, only when
@@ -37,6 +49,15 @@ into `_preview\blog\`, copying the source in with `docker cp` (no bind mount). S
 
 ## The hub (jamesccupps.github.io)
 
-Not done yet (needs James's OK, and is made in the hub's repository following its CLAUDE.md): a link to the blog
-from the hub, a `Sitemap: https://jamesccupps.github.io/blog/sitemap.xml` line in its `robots.txt`, and `/blog/` in
-its `sitemap.xml` (plus a `SOURCES` entry in its `sitemap_dates.py` so the date follows `_posts/`).
+Done 2026-12-12 (with the first post): the hub has a BLOG section and a `BLOG` terminal command linking here,
+`robots.txt` has `Sitemap: https://jamesccupps.github.io/blog/sitemap.xml`, and the hub's `sitemap.xml` lists
+`/blog/` (its date follows this repository's `_posts/` through `SOURCES` in `sitemap_dates.py`). Posts themselves
+are listed only in this blog's sitemap. Google Search Console and Bing Webmaster Tools already cover the whole
+`jamesccupps.github.io` site (James's accounts), and the Cloudflare beacon here is the hub's token, so visits show
+in the same Cloudflare site under `/blog/`.
+
+## Posts
+
+- 2026-12-12 `97-experiments-68-bugs-zero-breakthroughs`: James's factor-lab write-up (source
+  `Downloads\97_experiments_68_bugs_zero_breakthroughs (1).md`, the newest of three copies). Title split into
+  `title` + `subtitle`; description, tags and the share card written by Claude; the article's words unchanged.

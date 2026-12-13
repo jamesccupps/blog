@@ -10,6 +10,9 @@
 {%- else -%}
   {%- assign full_title = site.title | append: " · James Cupps's blog" -%}
 {%- endif -%}
+{%- comment -%} Link cards and JSON-LD get the whole headline: title and subtitle. {%- endcomment -%}
+{%- assign card_title = page.title | default: site.title -%}
+{%- if page.subtitle -%}{%- assign card_title = page.title | append: ": " | append: page.subtitle -%}{%- endif -%}
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
 {%- assign canonical = page.url | replace: "index.html", "" | absolute_url -%}
 {%- if page.image contains "://" -%}
@@ -32,21 +35,48 @@
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
     <link rel="preload" href="{{ '/assets/fonts/vt323-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+    {%- if page.math %}
+    {%- comment -%}
+      Math (front matter `math: true`): KaTeX, self-hosted in assets/katex/ (MIT). Write $$...$$ in the post; kramdown
+      turns it into \(...\), or \[...\] when the equation is a paragraph of its own, and KaTeX draws it.
+    {%- endcomment %}
+    <link rel="stylesheet" href="{{ '/assets/katex/katex.min.css' | relative_url }}">
+    <script defer src="{{ '/assets/katex/katex.min.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/katex/auto-render.min.js' | relative_url }}"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        if (!window.renderMathInElement) return;
+        document.querySelectorAll(".prose, .post-head").forEach(function (el) {
+          renderMathInElement(el, {
+            delimiters: [
+              { left: "\\[", right: "\\]", display: true },
+              { left: "\\(", right: "\\)", display: false }
+            ],
+            throwOnError: false
+          });
+        });
+      });
+    </script>
+    {%- endif %}
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
     <meta name="theme-color" content="#0a0a0a">
 
     <meta property="og:type" content="{% if is_post %}article{% else %}website{% endif %}">
     <meta property="og:url" content="{{ canonical }}">
-    <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+    <meta property="og:title" content="{{ card_title | escape }}">
     <meta property="og:description" content="{{ desc | escape }}">
     <meta property="og:site_name" content="{{ site.title }}">
     <meta property="og:locale" content="en_US">
     <meta property="og:image" content="{{ og_image }}">
-    {%- unless page.image %}
+    {%- if page.image == nil %}
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    {%- endunless %}
-    <meta property="og:image:alt" content="{{ page.image_alt | default: 'CUPPS.EXE terminal: James Cupps' | escape }}">
+    {%- elsif page.image_width and page.image_height %}
+    <meta property="og:image:width" content="{{ page.image_width }}">
+    <meta property="og:image:height" content="{{ page.image_height }}">
+    {%- endif %}
+    {%- assign image_alt = page.image_alt | default: 'CUPPS.EXE terminal: James Cupps' %}
+    <meta property="og:image:alt" content="{{ image_alt | escape }}">
     {%- if is_post %}
     <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
     {%- if page.updated %}
@@ -57,9 +87,10 @@
     {%- endfor %}
     {%- endif %}
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
+    <meta name="twitter:title" content="{{ card_title | escape }}">
     <meta name="twitter:description" content="{{ desc | escape }}">
     <meta name="twitter:image" content="{{ og_image }}">
+    <meta name="twitter:image:alt" content="{{ image_alt | escape }}">
 
     {%- unless page.robots %}
     <script type="application/ld+json">
@@ -68,12 +99,20 @@
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": {{ page.title | jsonify }},
+      {%- if page.subtitle %}
+      "alternativeHeadline": {{ page.subtitle | jsonify }},
+      {%- endif %}
       "description": {{ desc | jsonify }},
+      "inLanguage": "en-US",
       "url": {{ canonical | jsonify }},
       "mainEntityOfPage": {{ canonical | jsonify }},
       "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
       "dateModified": {{ page.updated | default: page.date | date_to_xmlschema | jsonify }},
+      {%- if page.image_width and page.image_height %}
+      "image": { "@type": "ImageObject", "url": {{ og_image | jsonify }}, "width": {{ page.image_width }}, "height": {{ page.image_height }} },
+      {%- else %}
       "image": {{ og_image | jsonify }},
+      {%- endif %}
       {%- if page.tags.size > 0 %}
       "keywords": {{ page.tags | join: ", " | jsonify }},
       {%- endif %}
