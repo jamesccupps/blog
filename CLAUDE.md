@@ -60,4 +60,6 @@ in the same Cloudflare site under `/blog/`.
 
 - 2026-12-12 `97-experiments-68-bugs-zero-breakthroughs`: James's factor-lab write-up (source
   `Downloads\97_experiments_68_bugs_zero_breakthroughs (1).md`, the newest of three copies). Title split into
-  `title` + `subtitle`; description, tags and the share card written by Claude; the article's words unchanged.
+  `title` + `subtitle`; description, tags and the share card written by Claude; the article's words unchanged
+  except the last section, which James asked to have reworded (c99076e): the lab's code isn't public, so "Reproducing
+  & Extending the Lab" became "Verification & Open Follow-Ups", without `factor_lab_*.py` names or "the repository".
