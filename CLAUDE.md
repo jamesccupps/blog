@@ -58,8 +58,6 @@ in the same Cloudflare site under `/blog/`.
 
 ## Posts
 
-- 2026-12-12 `97-experiments-68-bugs-zero-breakthroughs`: James's factor-lab write-up (source
-  `Downloads\97_experiments_68_bugs_zero_breakthroughs (1).md`, the newest of three copies). Title split into
-  `title` + `subtitle`; description, tags and the share card written by Claude; the article's words unchanged
-  except the last section, which James asked to have reworded (c99076e): the lab's code isn't public, so "Reproducing
-  & Extending the Lab" became "Verification & Open Follow-Ups", without `factor_lab_*.py` names or "the repository".
+None live. The first post (2026-12-12, `97-experiments-68-bugs-zero-breakthroughs`, James's factor-lab write-up)
+was removed at James's request on 2026-12-14, with its share card; the hub's BLOG list now says "No posts yet."
+It is still in this repository's history (commits 16b87ab, c99076e). Don't put it back unless James asks.

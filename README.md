@@ -49,7 +49,7 @@ post:
 
 Phone photos are often 3–5 MB; shrinking them to about 1600 pixels wide first makes the page load faster.
 
-A post's link-preview picture can be made like the first post's: `tools/og-card.html` is the card (1200 × 630,
+A post's link-preview picture can be made from a template: `tools/og-card.html` is the card (1200 × 630,
 the hub's terminal look). Change its text, then ask Claude to render it to a PNG in `assets/img/`.
 
 ### Editing or deleting a post
