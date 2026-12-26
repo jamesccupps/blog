@@ -73,7 +73,7 @@ Everything from the other posts in one place.
   from a different address, on every service you run, and passed on. Rotate it.
 - **Give AI keys a spending limit,** and use a different key for each project.
 - **Patch NemesIIS and React2Shell, and turn off SMB1.**
-- **On Windows, look for a local user called `k8h3d`.** If it's there, an old Windows worm (Beapy, also called PCASTLE) has been. In your sign-in logs, failed sign-ins
+- **On Windows, look for a local user called `k8h3d`.** If it's there, [an old Windows worm](/blog/honeypot-old-worm-victims-names/) (Beapy, also called PCASTLE) has been. In your sign-in logs, failed sign-ins
   for users called `accounts` and `for` mean that another machine in your network has it.
 - **Don't build passwords from the machine's name,** the company's name or the year.
 - **Be careful with cheap TV boxes and "free" VPN or proxy apps.** Some of them rent out your internet connection, and then strangers do

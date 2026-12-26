@@ -58,8 +58,8 @@ in the same Cloudflare site under `/blog/`.
 
 ## Posts
 
-Live since 2026-12-26: seven posts of a series about James's honeypots (`series: "five-fake-servers"`, `part: 1` to `9`;
-parts 6 and 7 follow). Each post ends with a few lines of Liquid that list the published parts by their `part`, so a new
+Live since 2026-12-26: eight posts of a series about James's honeypots (`series: "five-fake-servers"`, `part: 1` to `9`;
+part 6 follows). Each post ends with a few lines of Liquid that list the published parts by their `part`, so a new
 part shows up in all of them by itself. In the text, link only to parts that are already live.
 
 The first post (2026-12-12, `97-experiments-68-bugs-zero-breakthroughs`, James's factor-lab write-up)
