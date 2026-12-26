@@ -58,6 +58,10 @@ in the same Cloudflare site under `/blog/`.
 
 ## Posts
 
-None live. The first post (2026-12-12, `97-experiments-68-bugs-zero-breakthroughs`, James's factor-lab write-up)
+Live since 2026-12-26: seven posts of a series about James's honeypots (`series: "five-fake-servers"`, `part: 1` to `9`;
+parts 6 and 7 follow). Each post ends with a few lines of Liquid that list the published parts by their `part`, so a new
+part shows up in all of them by itself. In the text, link only to parts that are already live.
+
+The first post (2026-12-12, `97-experiments-68-bugs-zero-breakthroughs`, James's factor-lab write-up)
 was removed at James's request on 2026-12-14, with its share card; the hub's BLOG list now says "No posts yet."
 It is still in this repository's history (commits 16b87ab, c99076e). Don't put it back unless James asks.
