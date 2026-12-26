@@ -139,7 +139,7 @@ builds:
 Since day five, a program of mine reads every kept file for the things an attacker can't do without: the servers it calls,
 the pools it mines at, the wallet it pays, the keys it plants. It looks inside archives, packed programs and text that is
 encoded to hide it. Nothing is ever started. The first 2,800 files gave me the inside of the miner in pieces
-(a story for another post), and two more things worth showing.
+([told here](/blog/honeypot-graphics-card-hunters/)), and two more things worth showing.
 
 **Three tools for one SQL Server gang.** Windows programs that were sent straight into the database by 77 addresses all call
 the same server in the end. Taking that one server away would hurt more than blocking all 77.
