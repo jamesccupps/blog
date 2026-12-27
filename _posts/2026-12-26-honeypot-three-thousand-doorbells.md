@@ -3,6 +3,7 @@ title: "Three thousand doorbells"
 subtitle: "Somebody knocked on my servers from 126 countries and never said a word. That and other quiet visitors"
 description: "3,168 home connections knocked on my fake servers and never said a word. Plus a phone fraud that hides 38 numbers, and what open proxies are used for."
 date: 2026-12-26 09:08:00 -0500
+updated: 2026-12-27
 tags: [honeypot, threat-intel, research]
 series: "five-fake-servers"
 part: 8
@@ -96,6 +97,9 @@ the first 36 hours. Nearly all of its traffic was reading:
 
 That matches the common picture: industrial ports are surveyed constantly and attacked rarely. After the first week it still does: I have
 seen no command that would have changed something.
+
+*(Added December 27.)* The day after the first week, somebody did break in, not through an industrial port but through the web server behind a control screen (NemesIIS). For fourteen minutes they worked by hand,
+and they didn't care about the machines at all. They asked for the domain controller, the administrators, the shares and the saved passwords. To them the factory was a way into the office.
 
 ## Smaller things
 

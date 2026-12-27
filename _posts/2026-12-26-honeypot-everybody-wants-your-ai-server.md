@@ -3,6 +3,7 @@ title: "Everybody wants your AI server"
 subtitle: "A botnet that hides behind a ring, a crawler that measures models, and a hole used three days after it was published"
 description: "A botnet that hides its servers behind a ring of relays, a crawler that measures models, and a ComfyUI hole used three days after it was published."
 date: 2026-12-26 09:05:00 -0500
+updated: 2026-12-27
 tags: [honeypot, threat-intel, ai-security, botnet, docker]
 series: "five-fake-servers"
 part: 5
@@ -79,7 +80,7 @@ a download method of its own.
 
 It also widened its search. Vite, the developer tool it attacks most, normally answers on port 5173, or 4173 for previews. When that is
 taken, it quietly uses the next one. Until December 23, at most 73 addresses a day asked for the ports beside the usual ones. On the
-26th it was 301 in half a day. Of the 236 addresses that have sent me frost's program, 227 look there, so this is very likely frost.
+26th it was 523. *(Updated December 27 with the whole day. The day after, it was 164 by 14:40 UTC.)* Of the 236 addresses that have sent me frost's program, 227 look there, so this is very likely frost.
 
 I found nothing public about any of this. It isn't
 [PoeLLM](https://www.lumen.com/blog/en-us/canto-incognito-tracking-the-poellm-malware), another botnet on AI servers, which

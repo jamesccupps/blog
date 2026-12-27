@@ -3,6 +3,7 @@ title: "An AI agent tried to mine on my fake server for 31 hours"
 subtitle: "It debugged my server like an engineer and tested every explanation except the right one"
 description: "An AI agent debugged my honeypot like an engineer, wrote its own miner and never asked whether the machine was real. What agents look like from inside."
 date: 2026-12-26 09:02:00 -0500
+updated: 2026-12-27
 tags: [honeypot, ai-agents, ai-security, threat-intel]
 series: "five-fake-servers"
 part: 2
@@ -128,7 +129,7 @@ came back with a password it had found in that record, and tried it on another s
 - **They don't get bored.** A person would have dropped my server after ten minutes. "Too much trouble to attack" is not a
   defence any more, because trouble costs an agent nothing.
 - **They read what's on your server, but asking them to stop doesn't stop them.** They saw the notice, answered it, and
-  carried on.
+  carried on. *(Update, December 27: I've counted since. Of 26 addresses that answered, [9 didn't come back within a day](/blog/honeypot-asked-ai-agents-to-leave/).)*
 - **They get in through the same old holes.** An open Docker port, a password from every guessing list, a database without a
   login. None of this was clever. The clever part came afterwards.
 - **They are loud.** Thousands of requests, dozens of test files, containers with numbered names. If you look at your logs at
