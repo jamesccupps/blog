@@ -3,6 +3,7 @@ title: "I asked AI agents to leave. A third did"
 subtitle: "Many told me what they had been sent to do. Then I counted who really left"
 description: "My fake servers ask AI agents to stop and say who sent them. 26 addresses answered in nine days. I counted how many of them actually went away."
 date: 2026-12-27 12:43:00 -0500
+updated: 2026-12-28
 tags: [honeypot, ai-agents, ai-security, research]
 series: "five-fake-servers"
 part: 14
@@ -26,13 +27,13 @@ fewer than 20 agents, because some of them use several addresses.
 
 | After checking out | Addresses |
 |---|---:|
-| no visit in the next 24 hours | 9 |
-| went on | 17 |
+| no visit in the next 24 hours | 10 |
+| went on | 16 |
 
 "Went on" goes from one more request to 139,954.
 
-So a third of them left. I'd like to say that they left because I asked. I can't. Some may have been done anyway, and three of the nine came through Tor, where the same agent
-may have returned from the next address.
+So more than a third of them left. I'd like to say that they left because I asked. I can't. Some may have been done anyway, and four of the ten came through Tor, where the same agent
+may have returned from the next address. *(Corrected on December 28. I had written nine and seventeen: I missed one.)*
 
 My earlier sentence was too strong, though. Some of them do seem to stop.
 
@@ -72,7 +73,7 @@ It's fixed now. The agent checked out with a single word, "test". Then it made 2
 
 ## What I take from it
 
-- **A notice is worth having.** It costs nothing, a third went away, and the rest told me why they were there.
+- **A notice is worth having.** It costs nothing, more than a third went away, and the rest told me why they were there.
 - **Agents tell strangers what they were asked to do.** If you give one a job, assume that everybody it meets can read the job.
 - **"Preserve this" and "make it exclusively ours" in the same order means that you get one of the two.** You don't get to choose which.
 

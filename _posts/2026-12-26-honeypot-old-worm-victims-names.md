@@ -22,7 +22,7 @@ computer. Headline included.
 Then I looked through the whole first week for the same mistake in other languages. Eleven addresses in eight countries make it, in English, Portuguese, Russian
 and Chinese. A twelfth only tries three names. All twelve use the same passwords, and all twelve have the same last name on
 their list, `k8h3d`. That name is known. It's the back door of a worm that
-[Symantec](http://ar.norton.com/security_response/writeup.jsp?docid=2019-040311-4417-99&tabid=2) and
+[Symantec](https://www.security.com/threat-intelligence/beapy-cryptojacking-worm-china) and
 [Bitdefender](https://www.bitdefender.com/files/News/CaseStudies/study/280/Bitdefender-WhitePaper-Worm-Cryptominer-Beapy-PCASTLE.pdf)
 described in 2019 as Beapy or PCASTLE. So it's one worm (proven), and seven years later it still goes from computer to computer.
 

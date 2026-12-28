@@ -31,7 +31,7 @@ all of these are fixed:
   - A SQL Server assembly was fingerprinted from only its first 99,972 bytes.
   - My blocklist held research scanners whose network names don't say so (Shadowserver, Palo Alto's Cortex Xpanse,
     Shodan, Internet Census). 2,981 addresses are now recognised by reverse DNS and known ranges, and left out of the
-    blocklist. They are still in the totals at the top.
+    blocklist. They are still in the totals of [the first post](/blog/honeypot-failed-the-test/).
 - **Head starts.** My collector reported three addresses as seen hours before the public lists. Checked against each
   list's full history, all three had been listed before they reached me, one since 2021. The collector only compared
   against the recent entries it downloads.
@@ -52,7 +52,7 @@ all of these are fixed:
   attackers was my own, from a test.
 - **What the agents found.** Four faults in my fake Python, and a fake miner that "stopped" six seconds after it was started. That
   last one kept an AI agent busy for a whole night. Later ones noticed a download with the wrong size, a full disk with room
-  to spare, planted SSH keys that didn't work, and a folder that couldn't be deleted. I'm still working on that last one.
+  to spare, planted SSH keys that didn't work, and a folder that couldn't be deleted. All of that is fixed now.
 
 ## What to do {#what-to-do}
 
