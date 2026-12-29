@@ -2,7 +2,7 @@
 title: "The ones who break in are victims too"
 subtitle: "A court, two hospitals, an army school and a bakery attacked my servers. So I wrote letters"
 description: "A court, two hospitals and a bakery attacked my fake servers. They were hacked first. I wrote to three of them, and one has switched its machine off."
-date: 2026-12-29 13:05:00 -0500
+date: 2026-12-29 12:55:00 -0500
 tags: [honeypot, threat-intel, botnet, research]
 series: "five-fake-servers"
 part: 10
