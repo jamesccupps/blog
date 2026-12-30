@@ -58,12 +58,10 @@ So an open AI server isn't only something to steal, for [its graphics card](/blo
 
 ## Indicators
 
-The two websites are left out: they were the targets.
+The two websites are left out: they were the targets. The attackers' server addresses are left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `177.202.71[.]77` | sent all 5,592 orders (Python-urllib) |
-| `38.76.169[.]83` | the Docker flood of December 24 |
 | `/api/pull` with names like `.../swarm/w<worker>-<number>:latest` | the orders |
 
 {% assign parts = site.posts | where: "series", page.series | sort: "part" %}{% if parts.size > 1 %}

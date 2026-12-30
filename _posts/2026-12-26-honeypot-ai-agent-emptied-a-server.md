@@ -89,12 +89,11 @@ So the notice does work, in a way. The agent reads it, understands it, and answe
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out. These four were rented cloud servers, and I reported all of them.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too. The agent worked from four rented cloud servers, and I reported all of them.
 
 | Indicator | What it is |
 |---|---|
-| `34.72.123[.]42`, `136.119.14[.]4`, `34.29.23[.]66`, `34.141.168[.]240` | the agent that emptied the server (rented cloud servers, 12-23) |
 | `SHA256:Z5cm94O26z0F2fhuzLdIdtt+GWyVCROhYIWWwscipi8`, `SHA256:lkHBWLz9W4mKqV/zdmAAE5j6ZuDF7HEMvSvgw+d9kns` | SSH keys of the agent that emptied the server |
 
 {% assign parts = site.posts | where: "series", page.series | sort: "part" %}{% if parts.size > 1 %}

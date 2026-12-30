@@ -127,11 +127,11 @@ note and no attack-for-hire code in these programs.
 
 Others are after secrets, too. Here are three of them, from the first 36 hours.
 
-**Day one, the slow way.** Two crawlers, `77.90.185[.]243` and `80.94.95[.]211` (both on Spamhaus DROP), took bait
-tokens from fake web pages. Within minutes a third address, `173.239.216[.]2` (Switzerland), tried them on MySQL. It
+**Day one, the slow way.** Two crawlers (both on Spamhaus DROP, a list of networks run by criminals) took bait
+tokens from fake web pages. Within minutes a third machine, in Switzerland, tried them on MySQL. It
 kept trying for 29 hours, about 90 times. That's evidence the three are connected, not proof of one owner.
 
-**Day two, the fast way.** `168.144.190[.]10` on the build server's Docker API:
+**Day two, the fast way.** One visitor on the build server's Docker API:
 
 1. It opened a shell in a running container and ran `id`, then:
 
@@ -145,7 +145,7 @@ kept trying for 29 hours, about 90 times. That's evidence the three are connecte
 3. The container's environment held a bait password and bait storage keys, made for this visitor. Within two minutes
    it had used them on Redis, on PostgreSQL (listing tables) and on MinIO (listing a backup bucket).
 4. A few minutes later a second address, on a Canadian ISP, read the same environment once and got its own copy of
-   the bait. Seven minutes after that, `168.144.190[.]10` used the second address's copy on Redis and PostgreSQL. The
+   the bait. Seven minutes after that, the first visitor used the second address's copy on Redis and PostgreSQL. The
    two are sharing what they find.
 5. Then it checked wallets on another server's Ethereum port.
 
@@ -182,14 +182,11 @@ addresses. I'm not naming the business.
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `140.84.166[.]66`, `202.139.217[.]207` | probably the people running the AI-key botnet |
-| `168.144.190[.]10` | Docker and kubelet secrets thief, bait reuse |
-| `173.239.216[.]2`, `77.90.185[.]243`, `80.94.95[.]211` | bait tokens taken and reused on MySQL |
 | `POST /_sw_rpc`, answers starting `RCE_B64:` | the botnet's planted door |
 | answers starting `WK_OK:` or `WK_OK_OV:` | its checks |
 | `cache_health_chk` | its Open WebUI tool |

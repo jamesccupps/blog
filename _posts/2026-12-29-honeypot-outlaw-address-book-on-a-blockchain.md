@@ -49,17 +49,18 @@ This trick isn't new. [GlassWorm](https://thehackernews.com/2026/03/glassworm-ma
 
 ## The other side of forever
 
-But a public ledger is public for me as well. I don't have to break into anything to read it. Here is every address the two wallets have ever announced:
+But a public ledger is public for me as well. I don't have to break into anything to read it. Here is everything the two wallets have announced so far. *(Updated December 30: a new note, and the addresses themselves are left out now.)*
 
 | When (UTC, 2026) | The note |
 |---|---|
-| Nov 19, 08:13 | `179.43.139[.]85` |
+| Nov 19, 08:13 | one address |
 | Nov 19, 10:45 | `127.0.0.1` |
-| Nov 19, 11:22 | `179.43.139[.]84` |
+| Nov 19, 11:22 | the next one |
 | Dec 3, 08:40 | five addresses |
-| Dec 21, 14:00 | `102.135.110[.]100` |
-| Dec 23, 12:46 | `130.12.181[.]185` |
+| Dec 21, 14:00 | a new address |
+| Dec 23, 12:46 | another new address |
 | Dec 26, 11:16 | the five from December 3, and three more |
+| Dec 30, 10:52 | *(new)* the same eight, and two more |
 
 You can watch them try it out. One address, then `127.0.0.1`, which means "this computer", so probably a test. Then the next one, half an hour later.
 
@@ -86,9 +87,6 @@ What the program does once it's connected. My servers kept only the first 8,000 
 | `SolanaMemoReader/3.1` | what the program calls itself |
 | `systemd-rsync`, `c2.pl` | the service and the program |
 | `X369-SSHRC3`, `/tmp/.x369_persist_` | its other scripts |
-| `130.12.181[.]185` | the server in the newest note the program believes |
-| `102.135.110[.]100`, `179.43.139[.]82`, `.84`, `.85`, `.86`, `179.43.180[.]82` | earlier ones, and those on the lists |
-| `209.99.184[.]59`, `209.99.186[.]23`, `209.99.187[.]3`, `209.99.187[.]89` | on the lists |
 | `api.mainnet-beta.solana[.]com`, `solana-rpc.publicnode[.]com`, `public.rpc.solanavibestation[.]com`, `solana.leorpc[.]com` | the public Solana servers it asks. They're innocent |
 
 {% assign parts = site.posts | where: "series", page.series | sort: "part" %}{% if parts.size > 1 %}

@@ -23,7 +23,7 @@ are from the first 36 hours. Links and addresses are defanged
 
 ## frost: six ways in, one payload, links that expire {#frost}
 
-`94.183.208[.]26` (the Netherlands) came at four of the servers 124 times on day one, mostly the GPU server. It names
+One server in the Netherlands came at four of the servers 124 times on day one, mostly the GPU server. It names
 itself in its User-Agents (`service-validator/1.0`, `frost-conv`). It tried six ways in, all carrying the same
 dropper:
 
@@ -63,7 +63,7 @@ orders and put them in a row:
 
 | When (UTC) | Who a victim was told to call |
 |---|---|
-| December 19 to 22 | `94.183.208[.]26` |
+| December 19 to 22 | the control server itself |
 | December 23, evening | the same, and if that fails, one of two relays |
 | December 24, night | the relays first, the server itself last |
 | December 25 | three to five relays, from a pool that kept changing |
@@ -124,7 +124,7 @@ was known.
 
 ## React2Shell, a year later, at AI ports
 
-React2Shell (CVE-2025-55182) is the React Server Components flaw disclosed in December 2025. `206.189.18[.]120` tried
+React2Shell (CVE-2025-55182) is the React Server Components flaw disclosed in December 2025. One visitor tried
 it against the GPU server's AI and web ports (Open WebUI, vLLM, Jupyter and others) 40 times in 34 minutes. Two other
 addresses tried it against the utility's building-control and PLC web pages. The core of the request, with its
 per-attempt marker replaced:
@@ -140,14 +140,14 @@ A vulnerable server runs the command and sends the marker back in the error's di
 with its own marker: checks, not attacks yet. My honeypot had no name for this, and its answers said "not
 vulnerable", so no second step came. It now plays along, and since then the second step has come. Visitors ran `id`,
 listed the running processes and counted the processors, which is a miner's question. One tried to download and run a
-script from `185.242.3[.]103` (on Spamhaus DROP).
+script from a server on Spamhaus DROP.
 
 ## Open WebUI: be the first to sign up
 
 On a fresh Open WebUI, the first account to sign up becomes the admin, and admins can add "Functions" that run
 Python. Attackers know:
 
-- `141.98.253[.]28` signed up, then added a Function that calls `hxxp://82.47.145[.]94:18080/ouw?h=<target>&n=<id>`:
+- One visitor signed up, then added a Function that calls its own server with `/ouw?h=<target>&n=<id>`:
   proof of code execution, with the target's address. It tried Flowise as well.
 - Six addresses signed up as `admin` with throwaway email addresses like `a<number>@x.io`, all with the same password.
 - Another signed up with the target's IP address and port inside its email address.
@@ -165,17 +165,11 @@ Functions are kept as text and never loaded.
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `94.183.208[.]26`, `143.198.134[.]33`, `87.106.142[.]172`, `161.97.68[.]218` | frost: attacker, payload and control servers |
-| `158.220.121[.]126`, `164.90.179[.]210`, `167.172.184[.]28`, `167.86.113[.]129`, `159.195.236[.]115` | frost's ring of relays, port 9443, two of them also 443 (since 12-23 to 12-26; likely hacked machines) |
-| `5.189.146[.]142`, `167.86.105[.]17`, `167.99.92[.]24` | frost relays on 12-25 |
-| `206.189.18[.]120` | React2Shell checks at AI ports |
-| `185.242.3[.]103` | React2Shell second step: script download (Spamhaus DROP) |
-| `141.98.253[.]28`, `82.47.145[.]94` | Open WebUI takeover and its proof server |
 | `0026d5c5b07038556f91b03e22ad938b8c7555b3c0f40f25f12b8efa6189dd9e` | frost's agent key (`--key`) |
 | `service-validator/1.0`, `frost-conv` | frost's User-Agents |
 | `relay+<address>`, `rl://`, `--key-file`, `--tag vitefix` | in frost's orders and command lines since 12-23 |

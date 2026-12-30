@@ -58,7 +58,7 @@ So one tool brought both, the worm's program and the ransomware. This morning I 
 
 - In a public sandbox run of this very `SyncHost.exe`, from December 25, it fetches the ransomware and starts it by itself. The note has the same Bitcoin address. (The run is on tria.ge, number `261225-ck9h8sv12l`.)
 - CGSEC found nine versions of the loader that do the same, since December 13. They also tie it to the worm that ESET described.
-- Two hours after I published this, the worm's own server came to my fake one. It's the machine that `my.robifirex[.]com` and `my.cliudbet[.]com` lead to. It ordered mine to fetch `/sys/h.exe` and to save it under the name and in the folder that the ransomware had the night before.
+- Two hours after I published this, the worm's own server came to my fake one. It's the machine that two of the names in the worm's program lead to. It ordered mine to fetch `/sys/h.exe` and to save it under the name and in the folder that the ransomware had the night before.
 
 And the miner pays into the same Monero wallet as KuaiGoMiner, a mining botnet that Tencent described in 2019 and 2020. That shows where the money goes. Who is behind it, nobody has shown.
 
@@ -83,9 +83,6 @@ I'm not naming them. One is in Korea, one in Iran, and both are probably somebod
 |---|---|
 | `!!!READ_ME_TO_RESTORE!!!.txt`, `_hostkey.dat`, `.locked` | the ransomware's traces |
 | `Global\{3A8F2B71-5C4D-4E9A-8B2F-7D1E6C3A9B54}` | the mark it sets so that it runs only once |
-| `45.197.12[.]226` | served it as `/sys/h.exe` (URLhaus knows the address for miners since December 17) |
-| `my.cliudbet[.]com` | *(new)* should have served `/sys/h.exe` on December 28 |
-| `my.robifirex[.]com`, `au.cliudbet[.]com`, `site.cliudbet[.]com` | servers named in the worm's program |
 | `bc1qkju6wy5uarkwep24weua8qhupw9t20ywv53puv` | the ransom's Bitcoin address |
 
 | File | Size (bytes) | MalwareBazaar, 2026-12-28 | SHA-256 |

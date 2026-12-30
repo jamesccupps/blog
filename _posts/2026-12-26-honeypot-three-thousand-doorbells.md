@@ -119,8 +119,8 @@ From the first 36 hours:
   key each time, and leaves. That looks like academic research on SSH keys, not an attack.
 - **IPv6.** There were no IPv6 attackers at all, though one server has an IPv6 address.
 - **Payload servers on no list.** Three servers named in attackers' download commands were on neither URLhaus nor ThreatFox, nor
-  on Spamhaus DROP, when I checked on 12-20: `47.116.125[.]38`, `60.205.215[.]190` and `185.65.245[.]140`. URLhaus has had
-  the first since 12-22, three days after I saw it. The other two are still on none of them (checked on 12-23).
+  on Spamhaus DROP, when I checked on 12-20. URLhaus has had
+  one of them since 12-22, three days after I saw it. The other two are still on none of them (checked on 12-23).
 
 From the rest of the first week:
 
@@ -133,11 +133,11 @@ From the rest of the first week:
   internet.
 - **A password for one day.** On December 25, for twelve hours, 325 machines, mostly rented servers, each tried to sign in as `root` with
   `kK8tvY4vmZ`. Then they stopped, and nobody had tried it again a day later. A web search finds nothing about it.
-- **A link for every try.** One group (`138.124.79[.]202`) puts a new link into every single attack. It used about 25 different
+- **A link for every try.** One group puts a new link into every single attack. It used about 25 different
   holes, sent through 43 other machines, and deletes its folder afterwards.
 - **A label for every kind of victim.** Another group's link ends in the product it was made for: `?t=plone`, `?t=robustel`. It came from 77
   addresses.
-- **An implant that thinks about tomorrow.** A program for routers (sent by `92.118.39[.]10`) gives points to every place it could store itself, and places that
+- **An implant that thinks about tomorrow.** A program for routers gives points to every place it could store itself, and places that
   survive a restart get more. Most router malware is gone after a restart.
 - **18 ways to say "shell".** On the utility's fake protection relay, one visitor tried `shell`, `enable`, `start shell`, `set shell` and so
   on, with a mark after each one to see which had worked.
@@ -153,16 +153,11 @@ From the rest of the first week:
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `138.124.79[.]202` | a new link for every try |
-| `syncnode.ddnss[.]de` | the loader with a label for each product |
-| `62.105.220[.]51` | loader of the router implant that picks its disk |
-| `60.205.215[.]190`, `185.65.245[.]140` | payload servers on no list (12-23) |
-| `47.116.125[.]38` | payload server (URLhaus since 12-22) |
 | `/tmp/.opass` | the password a downloader saves after running |
 | `root` with `kK8tvY4vmZ` | the password of one day (12-25) |
 

@@ -62,6 +62,10 @@ Live since 2026-12-26: nine posts, a series about James's honeypots (`series: "f
 Each post ends with a few lines of Liquid that list the published parts by their `part`, so a new
 part shows up in all of them by itself. In the text, link only to parts that are already live.
 
+**No attackers' server addresses in posts** (James, 2026-12-30): no IP address and no domain that leads to an attacker's server,
+not in the text and not in the indicators. Hashes, file names, services, ports and behavior are fine; so are public services
+(Solana's own servers, mining pools). Search every draft for addresses before it goes live.
+
 The first post (2026-12-12, `97-experiments-68-bugs-zero-breakthroughs`, James's factor-lab write-up)
 was removed at James's request on 2026-12-14, with its share card; the hub's BLOG list now says "No posts yet."
 It is still in this repository's history (commits 16b87ab, c99076e). Don't put it back unless James asks.

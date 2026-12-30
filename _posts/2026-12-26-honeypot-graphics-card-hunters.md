@@ -101,14 +101,14 @@ ever sounded annoyed.
 
 ## A miner sent in 171 pieces
 
-`149.245.193[.]90` (the Netherlands; on Spamhaus DROP and URLhaus) came 1,469 times over both days, nearly always to the
+One server in the Netherlands (on Spamhaus DROP and URLhaus) came 1,469 times over both days, nearly always to the
 build server's Docker API. It asks Docker for an ARM (`linux/arm`) Alpine 3.20 container whose command is a miner launcher. An
 excerpt, with its per-target ID replaced:
 
 ```
 export PS_UP_DONE=1 PS_NADAEMON=1; while :; do n=$(nproc); m=$(awk '/MemTotal/{print $2}' /proc/meminfo); ...
 export MOB_PROFILE=light MOB_POW_RANDOMX_MODE=light; export RIG=<12 hex> ... PS_POL_HPC_MAX_CPU_PCT=85 ...
-PS_PAYLOAD_URL=hxxp://149.245.193[.]90:8080/l64?rig=<12 hex>
+PS_PAYLOAD_URL=hxxp://<its server>:8080/l64?rig=<12 hex>
 [ -w /host/proc/sys/vm/nr_hugepages ] && echo 0 > /host/proc/sys/vm/nr_hugepages
 ```
 
@@ -135,7 +135,7 @@ my list only looked at downloads.
 
 ## ARMY: an inventory, built live
 
-`13.143.174[.]171` (Sweden) spent 35 minutes on the GPU server's Docker API. It wrote five versions of the same
+A visitor from Sweden spent 35 minutes on the GPU server's Docker API. It wrote five versions of the same
 container, and each one mounted the host's whole disk at `/host`, ran a script, read the logs and deleted the
 container:
 
@@ -173,21 +173,12 @@ the script never saw its own output. That's fixed too. No payload came.
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `149.245.193[.]90` | Monero miner through the Docker API, uploaded in pieces |
-| `13.143.174[.]171` | ARMY Docker inventory |
-| `k.vietnam852[.]com:88`, `b.9-9-11[.]com` | miner downloads, found in encoded commands |
-| `96.9.206[.]53`, `66.78.4[.]199` | the ComfyUI attacker |
-| `cb.wilduut[.]download` | where the graphics card hunter's jobs report |
 | `pearl-us-1.pearlhash[.]io:9000` | the mining pool it tests (a public pool, not the attacker's own) |
-| `154.9.232[.]211` ports 18099, 18210, 28080 | downloads, orders and proxy of the first visitor who knew its file |
-| `43.251.226[.]151:18080` | the second one's relay |
-| `111.90.143[.]21` ports 80, 8099 | mutant-v4's control server |
-| `69.30.202[.]30:18182` | private mining pool behind the Hadoop job |
 | `/host/root/army_mark`, `ARMY_<time>` | ARMY's mark file on hosts it reached |
 | `pa.<12 hex>/pa.0000` ... | the Monero miner's pieces, one Docker archive upload each |
 | `h4cs`, `h4ep`, `h4x`, `gdep` | client ids on the ComfyUI attacker's jobs |

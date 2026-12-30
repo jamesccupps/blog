@@ -151,16 +151,11 @@ There is a second kind of agent that worries me more: the one that does exactly 
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `143.246.51[.]224`, `101.24.95[.]182` | the AI agent that mines, over Docker and over SSH |
-| `47.110.32[.]197` | its download server |
-| `223.166.72[.]147` | the agent with the flooding tool |
-| `45.156.87[.]130` | the agent that checked Langflow |
-| `34.241.72[.]117` | the agent that searched databases for customers |
 | `crusade-<letter><number>`, running `sleep 86400` | the mining agent's containers |
 | `/tmp/mineryx.py` | the miner it wrote itself |
 | `83N5VArVofx2WemmfoJDHzHsE1muc6RwV7VqGjSwndiQ5H9cGdK9vvvFMNHk12zdNE5kqH9EuSusoHbHyAPuPc5UNhb6eV5` | its Monero wallet |

@@ -51,8 +51,8 @@ target, so this post can't be used to pick the honeypots out of anyone's logs. L
 One network signed in, ran sixteen quick commands that measure whether
 a machine is real, and my honeypots failed about ten of them. Its checklist is one of the most useful things they have collected.
 
-`77.239.124[.]0/24` is a block of 256 addresses, announced since July 2026 by AS198364. That network's registry
-entry says it serves hosting customers, so I'm naming the block, not the company. 36 of its addresses reached the
+The network is a block of 256 addresses, announced since July 2026. The registry entry says it serves hosting
+customers, so I'm not naming it: the company may not know. 36 of its addresses reached the
 honeypots, on all five servers, with 11,275 sessions across both days. Every SSH connection used the same Go client.
 
 It runs like a small company. Most addresses did one job each:
@@ -248,7 +248,7 @@ addresses. This one is much better at hiding.
 
 ### Forty questions before the first theft
 
-On day four, `151.241.178[.]36` made 11,931 visits to one server's SSH, and the first ones were an exam. What's my process
+On day four, one visitor made 11,931 visits to one server's SSH, and the first ones were an exam. What's my process
 number, and what is it after a pause? Does the running time agree with the clock? What's the file number of the top folder?
 How many kernel threads are there? What does the shell make of `{1..3}`?
 
@@ -270,16 +270,11 @@ and I found nothing public about them.
 
 ## Indicators
 
-Addresses are defanged. An address can be a victim's machine, or have changed hands since, so treat a match as a reason to look,
-not as proof. Anything an attacker made for one target is left out.
+The attackers' server addresses are left out on purpose: many of those machines belong to victims, and addresses change hands.
+Anything an attacker made for one target is left out, too.
 
 | Indicator | What it is |
 |---|---|
-| `77.239.124[.]0/24` | the checking network (Spamhaus DROP): guessing, realness checks, Docker loop, a "spider" payload host |
-| `93.152.221[.]227` | its Docker loop's download server (Spamhaus DROP) |
-| `103.160.59[.]94` | where the check's second half downloads from (ThreatFox) |
-| `2.57.121[.]25`, `62.210.131[.]144:2535` | slow password walk and its tunnel test target |
-| `151.241.178[.]36` | the forty questions |
 | `SHA256:A9Qq5IIkjtVqqeGcNK51q/2+QOjW+ZWuEd8c7copLBs` | SSH key of the Tor actor that uploads honeypot detectors |
 | `SHA256:yVjsMRgAP4zSvtCTKqUSJESlE1wGWjQU4FuxMKUYKxY` | SSH key of the Tor actor that uploads Mirai and kills `sshd` |
 | `/var/tmp/.p` | the checking network's Docker loop download |
