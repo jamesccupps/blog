@@ -14,7 +14,7 @@ I knew that in theory. A worm takes a computer and uses it to look for the next 
 looked at what visitors did, and hardly ever at who they were. When I finally did, I found a court.
 
 It's the court system of a province in South America. One of its servers came to me every hour and a half, day and night, and tried to install
-a worm that I can't find written up anywhere. I don't think anybody there knew.
+[a worm that I can't find written up anywhere](/blog/honeypot-mycel-a-worm-that-asks-first/). I don't think anybody there knew.
 
 *This comes from five fake servers I put on the internet in December 2026. Nothing an attacker sends ever runs on them, and they never
 download anything. [Here is how they work](/blog/honeypot-failed-the-test/#how-they-work). Day one is December 19, and this post covers everything until the morning
@@ -69,7 +69,7 @@ On December 27 I wrote to three of them: the court and both hospitals.
 
 - **The American hospital.** Who reads the mail of a closed hospital? I wrote to a state office that deals with break-ins, asked them to pass it on, and sent a copy to an old address of the hospital. Two days later the
   hospital itself wrote back. A small crew still looks after the building. Nobody needed that machine any more, **and now it's switched off.**
-- **The court.** The country's emergency team for computers answered within a day. They asked for proof, first the log and then the recorded traffic, and they have both. On December 29 the server was still attacking me.
+- **The court.** The country's emergency team for computers answered within a day. They asked for proof, first the log and then the recorded traffic, and they have both. On December 29 the server was still attacking me. *(Added December 31: on the morning of December 30 it fell silent, and its name is gone from the internet.)*
 - **The hospital in East Africa.** No answer yet.
 
 One out of three in two days. No blocklist did that. It took one letter, and an address where somebody reads the mail.
