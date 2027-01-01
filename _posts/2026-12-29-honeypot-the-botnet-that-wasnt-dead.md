@@ -44,23 +44,23 @@ What they want is new, too. The names they tried:
 | December 21 | crypto, trader, user, blockchain, solana, centos |
 | December 22 | root, gpu, ubuntu, bitcoin, gpu-mining |
 | December 24 | gpu, crypto, admin, solana, wallet |
-| December 31 and January 1 | bitcoin, and made-up names around it |
+| December 31 and January 1 | bitcoin, and made-up names around it; from the afternoon of January 1 also exchange, solana, metaverse, ethereum, nft and Chinese names |
 
 Those are people with coins, or with expensive graphics cards. The write-ups from early December don't mention it.
 
 ## Update, January 1: the fourth wave
 
-The first three waves were 415 tries altogether. The fourth began on December 31 at 13:18 UTC and is still going on while I write this, a day later: **3,796 tries so far, from 34 machines.** About two thirds of them belong to the 71 I knew, the others are new.
+The first three waves were 415 tries altogether. The fourth began on December 31 at 13:18 UTC and is still going on. By 17:54 UTC on January 1 it was **4,075 tries from 68 machines:** 29 of the 71 I knew, and 39 new ones. Half of them only turned up that afternoon.
 
-They've made up their mind about what they want, too. Nearly all of them try one single user name: `bitcoin`. Nobody has guessed right.
+At first, nine of ten tries were for one single user name: `bitcoin`. Since about 16:00 UTC on January 1 it's a mix of other crypto words (`exchange`, `solana`, `metaverse`, `nft`) and Chinese names. Nobody has guessed right.
 
-Acidripp has compared my list with theirs in the meantime. **13 of my 71 are among the 330 they counted on December 3.** They think it's the same botnet. Its old chat room still doesn't answer, so the orders must come from somewhere else now, and neither of us knows where. *(My thanks to them. They want to write to the hosting companies about the
-machines I found.)*
+Acidripp has compared my list with theirs in the meantime. **15 of the 81 machines I had seen by that morning are among the 330 they counted on December 3.** They think it's the same botnet, and they can explain the names: the bots don't make them up, they get a list with names and passwords from whoever gives the orders. A new list means that somebody is giving orders again. The old chat room still
+doesn't answer, so the orders must come from somewhere else now, and neither of us knows where. *(My thanks to them. It's in [their paper](https://cybersecurity.acidripp.com/en/research/malware-analysis/irc-botnets-ezo-pi-worm/#update-1-january), too.)*
 
 ## Whose mail is it?
 
 If the program runs on a mail server, whoever controls it can very likely read the mail. Among these 71 are a national government's digital office, a state printing company, a
-school district, a purchasing office, two colleges, and a long list of ordinary companies. I'm not naming any of them. I sent the list to Acidripp on December 27, because they already write to the hosting companies. They're
+school district, a purchasing office, two colleges, and a long list of ordinary companies. I'm not naming any of them. I sent the list to Acidripp on December 27, because they had already warned the hosting companies about their 330. They're
 [victims](/blog/honeypot-victims-who-knock/), and the password guessing is the smallest of their problems.
 
 ## What to do
