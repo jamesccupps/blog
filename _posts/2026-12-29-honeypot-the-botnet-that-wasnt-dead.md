@@ -3,6 +3,7 @@ title: "The botnet that wasn't dead"
 subtitle: "Hacked mail servers went quiet on December 7. On the 21st they were back, looking for crypto"
 description: "A botnet of hacked Zimbra mail servers went silent on December 7. Two weeks later 71 of them knocked on my door, looking for crypto and graphics cards."
 date: 2026-12-29 16:23:00 -0500
+updated: 2027-01-01
 tags: [honeypot, botnet, threat-intel, research]
 series: "five-fake-servers"
 part: 12
@@ -14,7 +15,7 @@ servers, and it makes them guess SSH passwords on other machines. They even sat 
 On December 7 the room went dark. On December 20 they wrote that it was still silent.
 
 **On December 21, at 11:40 in the morning UTC, 49 of these servers came to me.** Half of them arrived within twelve minutes. They did it again on the 22nd, and again on
-Christmas Eve. Since then not one of them has come back, at least not to me (I looked again on December 29).
+Christmas Eve. Then it was quiet for a week. **On New Year's Eve they came back, and this time they stayed** ([see below](#update-january-1-the-fourth-wave)).
 
 *This comes from five fake servers I put on the internet in December 2026. Nothing an attacker sends ever runs on them, and they never
 download anything. [Here is how they work](/blog/honeypot-failed-the-test/#how-they-work). Day one is December 19, and this post covers everything until the morning
@@ -43,8 +44,18 @@ What they want is new, too. The names they tried:
 | December 21 | crypto, trader, user, blockchain, solana, centos |
 | December 22 | root, gpu, ubuntu, bitcoin, gpu-mining |
 | December 24 | gpu, crypto, admin, solana, wallet |
+| December 31 and January 1 | bitcoin, and made-up names around it |
 
 Those are people with coins, or with expensive graphics cards. The write-ups from early December don't mention it.
+
+## Update, January 1: the fourth wave
+
+The first three waves were 415 tries altogether. The fourth began on December 31 at 13:18 UTC and is still going on while I write this, a day later: **3,796 tries so far, from 34 machines.** About two thirds of them belong to the 71 I knew, the others are new.
+
+They've made up their mind about what they want, too. Nearly all of them try one single user name: `bitcoin`. Nobody has guessed right.
+
+Acidripp has compared my list with theirs in the meantime. **13 of my 71 are among the 330 they counted on December 3.** They think it's the same botnet. Its old chat room still doesn't answer, so the orders must come from somewhere else now, and neither of us knows where. *(My thanks to them. They want to write to the hosting companies about the
+machines I found.)*
 
 ## Whose mail is it?
 
@@ -65,7 +76,7 @@ school district, a purchasing office, two colleges, and a long list of ordinary 
 | Indicator | What it is |
 |---|---|
 | `SSH-2.0-russh_0.45.0` | how its password guesser introduces itself (other programs can use the same library) |
-| user names `solana`, `trader`, `crypto`, `gpu`, `gpu-mining`, `wallet`: a guess or two, then gone | its December lists |
+| user names `solana`, `trader`, `crypto`, `gpu`, `gpu-mining`, `wallet`, and since December 31 `bitcoin` | its lists |
 
 For its files and control servers, see [Acidripp](https://cybersecurity.acidripp.com/en/research/malware-analysis/irc-botnets-ezo-pi-worm/). The machines' addresses are left out.
 
