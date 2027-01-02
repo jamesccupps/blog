@@ -3,6 +3,7 @@ title: "Change your password, and they have the new one"
 subtitle: "A gang swaps the command you'd reach for first after a break-in. It looks and talks exactly like the real one"
 description: "One gang replaces the passwd command on servers it has hacked. Whoever changes the password hands it over. How to tell, and what to do first instead."
 date: 2027-01-01 09:55:00 -0500
+updated: 2027-01-01 20:57:00 -0500
 tags: [honeypot, malware, linux, incident-response]
 series: "five-fake-servers"
 part: 33
@@ -47,7 +48,10 @@ It also holds something that no `passwd` needs: the address of a server on the i
 
 **So the one thing everybody does after a break-in hands the attackers the new key.** Use the same password somewhere else, and they have that one, too.
 
-I should be exact: I didn't *see* it send one. Nobody changed a password while I was watching. But I know of no other reason to build this into a copy of `passwd`.
+**Update, January 1, evening:** when I published this in the morning, I had only read that in the program, and I said so here: I hadn't *seen* it send a password. Now I have. In my closed-off computer, a made-up administrator typed `passwd` and a new password. Within seconds it was on its way to their server, readable for
+everybody along the way. On the screen, everything looked fine.
+
+I have three versions of this program by now. It was the same with each of them.
 
 The trick itself is old. Hidden tools have been swapping system commands since the nineties. I haven't found anybody who describes it for this gang, though. *(Two searches.)*
 
@@ -90,11 +94,13 @@ The addresses are left out.
 | `/usr/bin/passwd.orig`, `/usr/sbin/chpasswd.orig` | the real commands, put aside |
 | `0661104035c3875f0e50890fcb09c74de8fc798234fb70e4899f7729c9d6c620` | the false `passwd` and `chpasswd` (SHA-256), 59,396 bytes |
 | `ce6c5a26740e8195579219cb0899db03740af6d78d7647433e011c3e11a4ab0a` | the whole program, 29 MB |
+| `c18b80247989708fed353873bfe057d4abf973aafa0146495ea4a581c90f58f2` | its newest version, since January 1, 29 MB |
 | `/usr/bin/ssshd` (with three s), `myservices.service` | how it comes back after a restart |
 | `/var/tmp/<8 letters and digits>/7a683381` | where it lives for the next minute |
 | a user `node` that you didn't make, and a file for every user in `/etc/sudoers.d/` | its back doors |
 | `ElPatrono1337` | the label of its SSH key |
 | a connection to port 222, every 60 seconds | its call for orders |
+| a connection to port 1010, right after a password was changed | the new password, on its way |
 
 {% assign parts = site.posts | where: "series", page.series | sort: "part" %}{% if parts.size > 1 %}
 ## More from the fake servers
